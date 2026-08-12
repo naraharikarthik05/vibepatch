@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f6;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --primary: #d86a4c;
+  --primary-hover: #c85532;
+  --muted: #71717a;
+  --muted-bg: #f4f4f5;
+  --highlight: #fcddd5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-muted: var(--muted);
+  --color-muted-bg: var(--muted-bg);
+  --color-highlight: var(--highlight);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes term-line {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float-shield {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes scan-line {
+  0% { top: -4px; }
+  100% { top: 100%; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease both;
+}
+
+.animate-float-shield {
+  animation: float-shield 5s ease-in-out infinite;
+}
+
+.animate-scan-line {
+  animation: scan-line 2.5s linear infinite;
+}
+
+.animate-term-line {
+  animation: term-line 0.3s ease both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1s infinite;
+}
+
+.highlight-mark {
+  position: relative;
+  display: inline-block;
+}
+
+.highlight-mark::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: -3px;
+  right: -3px;
+  height: 14px;
+  background: var(--highlight);
+  border-radius: 3px;
+  z-index: 0;
+}
+
+.highlight-mark > span {
+  position: relative;
+  z-index: 1;
 }
